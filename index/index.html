@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MusicZone - Download Songs</title>
+  <link rel="icon" href="https://e7.pngegg.com/pngimages/427/66/png-clipart-music-internet-radio-musician-google-play-music-radio-electronics-logo-thumbnail.png">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1a2980, #26d0ce);
+      color: #fff;
+    }
+
+    header {
+      background: #111;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: linear-gradient(to right, #00ff4c, #ffffff, #e25e5e);
+    }
+
+    .search-bar {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .search-bar input {
+      padding: 10px;
+      width: 500px;
+      border-radius: 100px;
+      border: 2px solid #000000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.76);
+      
+      background: linear-gradient(to right, #00ff4c, #ffffff, #e25e5e);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .song-card {
+      background: linear-gradient(to right, #000000, #0b054d);
+      border: 2px solid #00ff80;
+      padding: 15px;
+      border-radius: 20px;
+      text-align: center;
+       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.76);
+    }
+
+    .song-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .song-card h3 {
+    margin: 10px 0 5px;
+      color: #0059ff;
+    }
+
+    .song-card p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .song-card a {
+      display: inline-block;
+      margin-top: 10px;
+       background: linear-gradient(to right, #00ff4c, #00ffb3);
+      color: #000;
+      padding: 8px 15px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      background: #111;
+      color: #aaa;
+      padding: 5px;
+      margin-top: 30px;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <header>🎵 MusicZone - Download Your Favorite Songs</header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search songs...">
+  </div>
+
+  <div class="container" id="songContainer">
+
+    <!-- Song 1 -->
+    <div class="song-card">
+      <img src="data:image/jpeg;base64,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" alt="Song 1">
+      <h3>Hade Upan Lade</h3>
+      <p>Artist: Dinusha Chathuranga</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+        <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/posts/thumb24661699420488.jpg" alt="Song 1">
+      <h3>Alen Ma</h3>
+      <p>Artist: Amila Kavinda</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+  <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb53031703738311.jpg" alt="Song 1">
+      <h3>Nopathuwa Mohothaka</h3>
+      <p>Artist: Milinda Sandaruwan</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+    
+      <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb81761629658463.jpg" alt="Song 1">
+      <h3>Rosa Mal Kumariye</h3>
+      <p>Artist: Prageeth Perera</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+  <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb31621663843592.png" alt="Song 1">
+      <h3>Selawena Manasa</h3>
+      <p>Artist: spade squad</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+  <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb99731649564791.jpg" alt="Song 1">
+      <h3>Rosa kudayaka</h3>
+      <p>Artist: Yasith Kelambiarachchi</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+   
+  <div class="song-card">
+      <img src="https://source.boomplaymusic.com/group10/M00/09/16/965bb4d4422e401682602834382ebf7b_320_320.jpg" alt="Song 1">
+      <h3>Aluth Kathawak</h3>
+      <p>Artist: SHEHAN PERERA</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+  <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb21901588819035.jpg" alt="Song 1">
+      <h3>Budu Bana Padayak</h3>
+      <p>Artist: MANGALA DENEX</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+  <div class="song-card">
+      <img src="https://i1.sndcdn.com/artworks-deecRFzhi08tIBZF-N2t1Fg-t500x500.jpg" alt="Song 1">
+      <h3>Nethu Nonida Ra</h3>
+      <p>Artist: EVILL D ZAYGE FT.AKI VISH</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+      <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb96241659008775.jpg" alt="Song 1">
+      <h3>Sudu Gauma(Rosa Kudayaka 2)</h3>
+      <p>Artist: yasith kelambiarachchi</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+      <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb13331704955503.jpg" alt="Song 1">
+      <h3>Saragi Kari</h3>
+      <p>Artist: DILSHAN MADURANGA</p>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/rpcdtcbvdy?key=870f02f0818f73ab86e7fd7ef2172f8e" >View</a>
+    </div>
+
+    
+     <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb46141699388363.jpg" alt="Song 1">
+      <h3>Komaliya</h3>
+      <p>Artist: PRAGEETH PERERA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://desawanamusic.com/uploads/covers/thumb34691704457842.jpg" alt="Song 1">
+      <h3>Arabi Kumari</h3>
+      <p>Artist: SANDUN PERERA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.fmderana.lk/image//data/1605683304Lavan_Abhishek_Thamath_Adarei_Man_dp.jpg" alt="Song 1">
+      <h3>Thamath Adarei Man</h3>
+      <p>Artist: LAWAN ABISHEK</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb62651707382175.jpg" alt="Song 1">
+      <h3>Pini Bindu</h3>
+      <p>Artist: DILSHAN MADURANGA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://songlk.sgp1.cdn.digitaloceanspaces.com/images/webp/home/mal-kumariya-daffodil-kadupitiya-cover-song-lk_home.webp" alt="Song 1">
+      <h3>Mal Kumariya</h3>
+      <p>Artist: DAFFODIL KADUPITIYA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb51321700826033.jpg" alt="Song 1">
+      <h3>Ukula Sala</h3>
+      <p>Artist: SHEHARA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb69201701427951.jpg" alt="Song 1">
+      <h3>Ale Banda Sundari</h3>
+      <p>Artist: DIMANKA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb30061699386947.jpg" alt="Song 1">
+      <h3>Gee Kirilli</h3>
+      <p>Artist: GAYAN</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb27511699386168.jpg" alt="Song 1">
+      <h3>Gambada Vilasithawi</h3>
+      <p>Artist: RUSIRU</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb30701699383918.jpg" alt="Song 1">
+      <h3>Sadak Wan</h3>
+      <p>Artist: CHANAKA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb79101697905699.jpg" alt="Song 1">
+      <h3>kiri Kiri Bole</h3>
+      <p>Artist: FUNKY/KAIZER</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb-video44771676012527.jpg" alt="Song 1">
+      <h3>Harde Gassa</h3>
+      <p>Artist: ASHENI SANJANA</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+       
+     <div class="song-card">
+      <img src="https://www.desawanamusic.com/uploads/covers/thumb-video76351676010993.jpg" alt="Song 1">
+      <h3>Mage Kelle</h3>
+      <p>Artist: SHENIRA PERERA / KAIZER</p>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" download>Download</a>
+      <a href="https://www.revenuecpmgate.com/x8rjhgf5qr?key=b8c9abe2a4c173c7b40b37e355c94d25" >View</a>
+    </div>
+
+
+
+    
+
+
+    <!-- Add more song cards -->
+
+  </div>
+
+  <footer>
+    © 2025 MusicZone | Download Sinhala Songs Free 🎶
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const songs = document.querySelectorAll('.song-card');
+
+    searchInput.addEventListener('input', () => {
+      const keyword = searchInput.value.toLowerCase();
+      songs.forEach(card => {
+        const name = card.querySelector('h3').innerText.toLowerCase();
+        const artist = card.querySelector('p').innerText.toLowerCase();
+        card.style.display = (name.includes(keyword) || artist.includes(keyword)) ? 'block' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
